@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Start Taking Surveys to Get Rewarded</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --accent:#0078ff;
+      --accent-2:#00a86b;
+      --muted:#7b8594;
+      --radius:16px;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#eef5ff 0%, var(--bg) 100%);
+      -webkit-font-smoothing:antialiased;
+      color:#0b1220;
+      display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px;
+    }
+
+    .wrapper{ width:100%; max-width:760px; }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow: 0 12px 40px rgba(8,24,64,0.12);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .grid{display:grid; grid-template-columns: 1fr 360px; gap:20px; align-items:center}
+
+    @media (max-width:880px){ .grid{grid-template-columns:1fr} .side{order:2} }
+
+    h1{margin:0;font-size:22px;line-height:1.05}
+    .sub{color:var(--muted); margin-top:8px}
+
+    /* Hero image / badge */
+    .hero{display:flex;gap:12px; align-items:center}
+    .badge{background:linear-gradient(135deg,var(--accent),#5fd3ff); color:white; padding:8px 12px; border-radius:12px; font-weight:600}
+    .hero-visual{flex-shrink:0; width:96px; height:64px; border-radius:10px; background:linear-gradient(180deg,#fff,#f0fbff); display:flex;align-items:center;justify-content:center; box-shadow:0 8px 20px rgba(3,57,183,0.06)}
+
+    /* progress */
+    .progress-wrap{margin:18px 0}
+    .progress{height:10px;background:#eef2ff;border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); transition:width 700ms cubic-bezier(.2,.9,.2,1)}
+    .small-muted{color:var(--muted); font-size:13px}
+
+    /* Steps */
+    .steps{min-height:160px}
+    .step{display:none; animation:fade .35s ease both}
+    .step.active{display:block}
+    @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+    /* MCQ */
+    .mcq{display:grid; gap:10px}
+    .option{border:1px solid #eef0f6; padding:12px; border-radius:10px; cursor:pointer}
+    .option.selected{border-color:var(--accent); box-shadow:0 6px 18px rgba(0,120,255,0.08);}
+
+    /* final panel */
+    .final{display:flex; flex-direction:column; gap:10px}
+    input[type=email]{width:100%; padding:12px 14px; border-radius:10px; border:1px solid #e6e9f2}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center; gap:10px; background:linear-gradient(90deg,var(--accent),#2db7ff); color:white; border:none; padding:14px 16px; border-radius:12px; font-weight:700; cursor:pointer; width:100%}
+    .btn.secondary{background:transparent; color:var(--accent); border:1px dashed #dbe9ff; font-weight:600}
+
+    /* side info */
+    .side{padding:18px; border-radius:12px; background:linear-gradient(180deg, rgba(0,120,255,0.03), rgba(0,168,107,0.02));}
+    .timer{font-weight:800; font-size:24px}
+    .trust{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+    .trust .t{display:flex; gap:8px; align-items:center}
+    .dot{width:10px;height:10px;border-radius:50%; background:var(--accent-2)}
+
+    .foot{margin-top:14px; font-size:13px; color:var(--muted)}
+
+    /* tiny */
+    .pill{display:inline-block; padding:6px 8px; background:#f6fbf9; border-radius:999px; color:#06623a; font-weight:700}
+
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card" role="main" aria-labelledby="title">
+
+      <div class="grid">
+        <div>
+          <div class="hero">
+            <div>
+              <div id="title" class="badge">Limited Offer</div>
+              <h1>Start Taking Surveys to Get Rewarded</h1>
+              <div class="sub">Answer quick questions — unlock exclusive rewards. No purchase required.</div>
+            </div>
+            <div class="hero-visual">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.64 3.15 8.53 7.44 9.63L10 20h4l.56 1.63C18.85 20.53 22 16.64 22 12c0-5.52-4.48-10-10-10z" fill="#e6f4ff"/><path d="M12 7a5 5 0 100 10 5 5 0 000-10z" fill="#00a86b"/></svg>
+            </div>
+          </div>
+
+          <div class="progress-wrap" aria-hidden="true">
+            <div style="display:flex;justify-content:space-between; align-items:center">
+              <div class="small-muted">Progress</div>
+              <div id="progressText" class="small-muted">0% complete</div>
+            </div>
+            <div class="progress" style="margin-top:8px"><i id="progBar"></i></div>
+          </div>
+
+          <div class="steps" id="steps">
+
+            <!-- STEP 1: Engagement -->
+            <div class="step active" id="step-1">
+              <p class="small-muted">Just a couple quick questions. It takes less than 2 minutes.</p>
+              <div style="margin-top:12px">
+                <button class="btn" id="startBtn">Continue</button>
+              </div>
+              <div class="foot">Trusted by <span class="pill">10,432+ users</span> who claimed rewards this month</div>
+            </div>
+
+            <!-- STEP 2: MCQ Survey -->
+            <div class="step" id="step-2">
+              <div style="margin-bottom:10px">
+                <strong>1 of 3 — What describes you best?</strong>
+                <div class="small-muted">Pick one option</div>
+              </div>
+              <div class="mcq" id="mcq1">
+                <div class="option" data-val="Student">Student / Learner</div>
+                <div class="option" data-val="Professional">Working Professional</div>
+                <div class="option" data-val="Parent">Parent / Homemaker</div>
+                <div class="option" data-val="Other">Prefer not to say</div>
+              </div>
+              <div style="margin-top:14px"><button class="btn" id="nextQ">Next</button></div>
+            </div>
+
+            <!-- STEP 3: More MCQ -->
+            <div class="step" id="step-3">
+              <div style="margin-bottom:10px">
+                <strong>2 of 3 — How often do you take online surveys?</strong>
+                <div class="small-muted">Choose one</div>
+              </div>
+              <div class="mcq" id="mcq2">
+                <div class="option" data-val="Often">Often</div>
+                <div class="option" data-val="Sometimes">Sometimes</div>
+                <div class="option" data-val="Rarely">Rarely</div>
+              </div>
+              <div style="margin-top:14px"><button class="btn" id="nextQ2">Next</button></div>
+            </div>
+
+            <!-- STEP 4: Email + Final CTA -->
+            <div class="step" id="step-4">
+              <div class="final">
+                <div>
+                  <strong>Almost done — enter your email to claim</strong>
+                  <div class="small-muted">We will send instructions & link to your email</div>
+                </div>
+                <input id="email" type="email" placeholder="you@example.com" aria-label="Email address" />
+                <div style="display:flex; gap:10px">
+                  <button class="btn" id="claimBtn">Claim Reward</button>
+                  <button class="btn secondary" id="skipEmail">Skip</button>
+                </div>
+                <div class="foot">No spam — unsubscribe anytime. We respect your privacy.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <aside class="side">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <div>
+              <div class="small-muted">Time left to claim</div>
+              <div class="timer" id="timer">02:00</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small-muted">Reward</div>
+              <div style="font-weight:800; font-size:18px">$5 — Gift Card</div>
+            </div>
+          </div>
+
+          <div class="trust">
+            <div class="t"><div class="dot"></div><div class="small-muted">Secure & Verified</div></div>
+            <div class="t"><div class="dot"></div><div class="small-muted">Fast Payouts</div></div>
+            <div class="t"><div class="dot"></div><div class="small-muted">Available Worldwide</div></div>
+          </div>
+
+          <div style="margin-top:12px" class="small-muted">Questions? <strong>support@rewards.example</strong></div>
+        </aside>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // --- CONFIG ---
+    const OFFER_LINK = "https://singingfiles.com/show.php?l=0&u=2328943&id=73210&tracking_id=aadi26";
+    const TIMER_SECONDS = 120; // 2 minutes
+
+    // --- ELEMENTS ---
+    const progBar = document.getElementById('progBar');
+    const progressText = document.getElementById('progressText');
+    const startBtn = document.getElementById('startBtn');
+    const steps = document.querySelectorAll('.step');
+    const timerEl = document.getElementById('timer');
+    const claimBtn = document.getElementById('claimBtn');
+    const skipBtn = document.getElementById('skipEmail');
+
+    let currentStep = 1;
+    let prog = 0;
+
+    function showStep(n){
+      steps.forEach((s,i)=>{
+        s.classList.toggle('active', (i===n-1));
+      });
+      // update progress percentage
+      prog = Math.min(100, Math.round((n-1)/3*100));
+      progBar.style.width = prog + '%';
+      progressText.innerText = prog + '% complete';
+    }
+
+    startBtn.addEventListener('click', ()=>{
+      // small simulated progress bump + go to step 2
+      progBar.style.width = '18%'; progressText.innerText='18% complete';
+      setTimeout(()=>{ currentStep=2; showStep(2); }, 700);
+    });
+
+    // MCQ logic
+    function setupMCQ(containerId){
+      const container = document.getElementById(containerId);
+      container.querySelectorAll('.option').forEach(opt=>{
+        opt.addEventListener('click', ()=>{
+          container.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+          opt.classList.add('selected');
+        });
+      });
+    }
+    setupMCQ('mcq1'); setupMCQ('mcq2');
+
+    document.getElementById('nextQ').addEventListener('click', ()=>{
+      // require selection
+      const sel = document.querySelector('#mcq1 .option.selected');
+      if(!sel){
+        alert('Please choose an option to continue.');
+        return;
+      }
+      // progress bump
+      progBar.style.width = '46%'; progressText.innerText='46% complete';
+      currentStep=3; showStep(3);
+    });
+
+    document.getElementById('nextQ2').addEventListener('click', ()=>{
+      const sel = document.querySelector('#mcq2 .option.selected');
+      if(!sel){ alert('Please choose an option to continue.'); return; }
+      progBar.style.width = '72%'; progressText.innerText='72% complete';
+      currentStep=4; showStep(4);
+    });
+
+    // Timer countdown
+    let remaining = TIMER_SECONDS;
+    const timerInterval = setInterval(()=>{
+      remaining--; if(remaining<0){ clearInterval(timerInterval); timerEl.innerText = '00:00'; return; }
+      const mm = String(Math.floor(remaining/60)).padStart(2,'0');
+      const ss = String(remaining%60).padStart(2,'0');
+      timerEl.innerText = mm+':'+ss;
+    },1000);
+
+    function goToOffer(){
+      // final progress animation
+      progBar.style.width='100%'; progressText.innerText='100% complete';
+      // small delay (UX) then redirect
+      setTimeout(()=>{ window.location.href = OFFER_LINK; }, 500);
+    }
+
+    claimBtn.addEventListener('click', ()=>{
+      // optional email validation
+      const email = document.getElementById('email').value.trim();
+      if(email.length>0){
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(!re.test(email)){ alert('Please enter a valid email address.'); return; }
+        // (here you could POST to your server before redirecting)
+      }
+      // finalize
+      goToOffer();
+    });
+
+    skipBtn.addEventListener('click', ()=>{ goToOffer(); });
+
+    // initialize
+    showStep(1);
+
+    // Accessibility: allow Enter on email field to submit
+    document.getElementById('email').addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ claimBtn.click(); } });
+
+    // lightweight anti-bot: delay immediate redirects from query param
+    if(location.search.includes('auto=1')){
+      // intentionally require user interaction
+      console.log('Auto param present — user interaction required');
+    }
+
+  </script>
+</body>
+</html>
